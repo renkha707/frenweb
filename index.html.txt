@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forex Education Hub</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f9f9f9;
+  }
+  /* Header */
+  header {
+    background: #111;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header .logo {
+    font-weight: bold;
+    font-size: 20px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+  }
+  nav ul li {
+    position: relative;
+    margin-left: 20px;
+    cursor: pointer;
+  }
+  nav ul li:hover {
+    color: #ffd700;
+  }
+  /* Dropdown */
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #222;
+    top: 30px;
+    left: 0;
+    min-width: 180px;
+    padding: 10px 0;
+    z-index: 1000;
+  }
+  .dropdown-content li {
+    padding: 8px 15px;
+    color: white;
+  }
+  .dropdown-content li:hover {
+    background-color: #555;
+  }
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+  /* Layout */
+  .container {
+    display: flex;
+    padding: 20px;
+  }
+  aside {
+    width: 220px;
+    background: #ffd700;
+    padding: 15px;
+    border-radius: 8px;
+    margin-right: 20px;
+    height: fit-content;
+  }
+  aside ul {
+    list-style: none;
+    padding: 0;
+  }
+  aside ul li {
+    padding: 8px 0;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  aside ul li:hover {
+    color: #111;
+  }
+  main {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  h1 {
+    margin-top: 0;
+  }
+  /* Live Prices */
+  .prices {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .price-box {
+    background: #eee;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-align: center;
+    min-width: 80px;
+  }
+  /* Chart placeholder */
+  .chart {
+    margin-top: 20px;
+    height: 300px;
+    background: #dcdcdc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #555;
+    border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+ 
+<header>
+  <div class="logo">Forex Hub</div>
+  <nav>
+    <ul>
+      <li>Home</li>
+      <li class="dropdown">Blog
+        <ul class="dropdown-content">
+          <li>Learn Price Action</li>
+          <li>Price Patterns</li>
+          <li>The Strat</li>
+          <li>Forex Indicators Trading</li>
+          <li>Forex Trading For Beginners</li>
+          <li>Price Action Analysis Weekly</li>
+          <li>How to forex?</li>
+          <li>Pine Script Tutorial</li>
+        </ul>
+      </li>
+      <li>Supply & Demand Indicator</li>
+    </ul>
+  </nav>
+</header>
+ 
+<div class="container">
+  <aside>
+    <ul>
+      <li>Candlestick Patterns</li>
+      <li>Forex Chart Patterns</li>
+      <li>Forex Indicators Trading</li>
+      <li>Forex Trading For Beginners</li>
+      <li>Harmonic Patterns</li>
+      <li>How to forex?</li>
+      <li>Learn Price Action</li>
+    </ul>
+  </aside>
+  <main>
+    <h1>Top-Down Analysis in Trading</h1>
+    <p>Step 1: Identify the trend direction using HH, HL, LH, LL.</p>
+    <div class="chart">Chart Placeholder</div>
+    <p>Step 2: Find Trend Reversal Level.</p>
+ 
+    <div class="prices">
+      <div class="price-box">BTC: <span id="btc-price">--</span></div>
+      <div class="price-box">ETH: <span id="eth-price">--</span></div>
+      <div class="price-box">Gold: <span id="gold-price">--</span></div>
+      <div class="price-box">EUR/USD: <span id="eurusd-price">--</span></div>
+    </div>
+  </main>
+</div>
+ 
+<script>
+  // Example fetch API for crypto (CoinGecko)
+  fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd')
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById('btc-price').innerText = data.bitcoin.usd;
+      document.getElementById('eth-price').innerText = data.ethereum.usd;
+    }).catch(err => console.log(err));
+ 
+  // Example static prices for Gold & EUR/USD
+  document.getElementById('gold-price').innerText = '5,022';
+  document.getElementById('eurusd-price').innerText = '1.183';
+</script>
+ 
+</body>
+</html>
